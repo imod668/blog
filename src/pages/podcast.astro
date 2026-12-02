@@ -20,7 +20,7 @@ if (!page) throw new Error('Missing src/content/pages/podcast.md');
             <h2>{episode.title}</h2>
             <p>{episode.description}</p>
           </div>
-          <a class="btn btn-sm" href={`${import.meta.env.BASE_URL}posts/${episode.showNotes}.html`}>Show notes</a>
+		  <a class="btn btn-sm" href={assetPath(`posts/${episode.showNotes}.html`)}>Show notes</a>
         </article>
       ))}
     </div>

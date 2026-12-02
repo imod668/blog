@@ -20,6 +20,6 @@ export function formatDate(value: Date) {
 }
 
 export function assetPath(value: string) {
-  const base = import.meta.env.BASE_URL;
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
   return `${base}${value.replace(/^\/+/, '')}`;
 }
