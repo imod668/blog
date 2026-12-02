@@ -106,7 +106,7 @@ button, input { font-family: inherit; }
 .nav {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 15px;
   background: var(--sand);
   padding: 5px;
   border-radius: 999px;
