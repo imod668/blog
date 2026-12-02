@@ -1,0 +1,28 @@
+---
+import { getEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { assetPath } from '../lib/content';
+const page = await getEntry('pages', 'podcast');
+if (!page) throw new Error('Missing src/content/pages/podcast.md');
+---
+<SiteLayout title={page.data.title} description={page.data.description} active="podcast">
+  <main id="content" class="page">
+    <p class="eyebrow">{page.data.eyebrow}</p>
+    <h1>{page.data.heading}</h1>
+    <p class="lede">{page.data.lede}</p>
+    <img class="frame" src={assetPath(page.data.heroImage ?? 'images/podcast.jpg')} alt={page.data.heroAlt ?? ''} style="max-height:420px;object-fit:cover" />
+    <div class="episode-list">
+      {page.data.episodes?.map((episode) => (
+        <article class="episode">
+          <img src={assetPath(episode.image)} alt="" />
+          <div>
+            <span class="kicker">Episode {episode.number} · {episode.duration}</span>
+            <h2>{episode.title}</h2>
+            <p>{episode.description}</p>
+          </div>
+          <a class="btn btn-sm" href={`${import.meta.env.BASE_URL}posts/${episode.showNotes}.html`}>Show notes</a>
+        </article>
+      ))}
+    </div>
+  </main>
+</SiteLayout>

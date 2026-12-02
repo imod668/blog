@@ -1,0 +1,22 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { sortPosts } from '../lib/content';
+const page = await getEntry('pages', 'blog');
+if (!page) throw new Error('Missing src/content/pages/blog.md');
+const posts = sortPosts(await getCollection('posts'));
+---
+<SiteLayout title={page.data.title} description={page.data.description} active="blog">
+  <main id="content" class="page">
+    <p class="eyebrow">{page.data.eyebrow}</p>
+    <h1>{page.data.heading}</h1>
+    <p class="lede">{page.data.lede}</p>
+    <div class="card-grid" data-load-more data-step="6">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn load-more" type="button">Load more</button>
+    </div>
+  </main>
+</SiteLayout>

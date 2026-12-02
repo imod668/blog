@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { assetPath, formatDate, postSlug, sortPosts } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const allPosts = sortPosts(await getCollection('posts'));
+const relatedPosts = allPosts.filter((item) => item.id !== post.id).slice(0, 3);
+const title = `${post.data.title} — Lavas`;
+---
+<SiteLayout title={title} description={post.data.description} active="blog">
+  <main id="content" class="article">
+    <img class="article-hero" src={assetPath(post.data.cover)} alt={post.data.cover_alt || post.data.title} />
+    <div class="article-meta">
+      <span class="pill">{formatDate(post.data.date)}</span>
+      <span class="pill">{post.data.category}</span>
+    </div>
+    <h1>{post.data.title}</h1>
+    <div class="prose"><Content /></div>
+  </main>
+  <section class="related">
+    <h2>Keep reading</h2>
+    <div class="card-grid">
+      {relatedPosts.map((related) => <PostCard post={related} />)}
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+const page = await getEntry('pages', 'join');
+if (!page) throw new Error('Missing src/content/pages/join.md');
+---
+<SiteLayout title={page.data.title} description={page.data.description}>
+  <main id="content" class="join-card">
+    <p class="eyebrow">{page.data.eyebrow}</p>
+    <h1>{page.data.heading}</h1>
+    <p class="lede">{page.data.lede}</p>
+    <form class="signup">
+      <label for="email" style="position:absolute;left:-999px">Email</label>
+      <input id="email" type="email" name="email" required placeholder={page.data.formPlaceholder ?? 'Email address'} autocomplete="email" />
+      <button class="btn" type="submit">{page.data.formButton ?? 'Join Now'}</button>
+      <p class="form-note" hidden>{page.data.formNote}</p>
+    </form>
+  </main>
+</SiteLayout>

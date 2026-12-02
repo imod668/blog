@@ -1,0 +1,46 @@
+media:
+  input: public/images/uploads
+  output: images/uploads
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/posts/home
+    filename: "{slug}.md"
+    create:
+      label: New post
+    view:
+      fields: [title, date, category, description]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: SEO description
+        type: text
+        required: true
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: cover
+        label: Cover image
+        type: image
+        required: true
+      - name: cover_alt
+        label: Cover image alt text
+        type: string
+      - name: body
+        label: Article content
+        type: rich-text

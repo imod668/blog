@@ -1,0 +1,15 @@
+---
+import type { Post } from '../lib/content';
+import { assetPath, formatDate, postSlug } from '../lib/content';
+interface Props { post: Post; className?: string; hero?: boolean; }
+const { post, className = '', hero = false } = Astro.props;
+const slug = postSlug(post);
+---
+<a class={`shot ${className}`} href={`${import.meta.env.BASE_URL}posts/${slug}.html`}>
+  <span class="shot-media">
+    <img src={assetPath(post.data.cover)} alt={post.data.cover_alt || post.data.title} loading="lazy" />
+    {!hero && <span class="shot-meta"><span class="pill">{formatDate(post.data.date)}</span><span class="pill">{post.data.category}</span></span>}
+    <h2 class="shot-title">{post.data.title}</h2>
+  </span>
+  {!hero && <span class="arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>}
+</a>
