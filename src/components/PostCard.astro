@@ -5,7 +5,7 @@ interface Props { post: Post; className?: string; hero?: boolean; }
 const { post, className = '', hero = false } = Astro.props;
 const slug = postSlug(post);
 ---
-<a class={`shot ${className}`} href={`${import.meta.env.BASE_URL}posts/${slug}.html`}>
+<a class={`shot ${className}`} href={assetPath(`posts/${slug}.html`)}>
   <span class="shot-media">
     <img src={assetPath(post.data.cover)} alt={post.data.cover_alt || post.data.title} loading="lazy" />
     {!hero && <span class="shot-meta"><span class="pill">{formatDate(post.data.date)}</span><span class="pill">{post.data.category}</span></span>}

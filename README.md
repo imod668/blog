@@ -2,6 +2,8 @@
 
 This project keeps the existing Lavas visual identity (CSS, images, typography, card treatments and responsive layout) and moves the site to Astro static generation.
 
+🔗**[DEMO — Visit Blog](https://imod668.github.io/blog/)**
+
 ## Requirements
 
 - Node.js 22.23.4 or newer (the GitHub Actions workflow uses Node 24)
