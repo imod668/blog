@@ -373,6 +373,16 @@ button, input { font-family: inherit; }
   font-weight: 700;
 }
 
+.home-main{margin: 20px auto;}
+.home-head {
+  width: min(1240px, calc(100% - 40px));
+  margin: 20px auto;
+}
+
+.home-head .eyebrow {
+  margin: 0;
+}
+
 .page h1,
 .article h1 {
   margin: 0 0 14px;
@@ -608,7 +618,7 @@ button, input { font-family: inherit; }
 }
 
 .site-footer {
-  margin-top: 12px;
+  margin-top: 20px;
   background: var(--footer-bg);
   border-top: 1px solid var(--line);
 }
@@ -719,7 +729,7 @@ button, input { font-family: inherit; }
   .hero,
   .hero .shot-media { min-height: 520px; }
 
-  .area-wide1,
+  .area-wide1{ height: 100%; }
   .area-wide2 { height: 250px; }
 
   
@@ -768,13 +778,18 @@ button, input { font-family: inherit; }
       "wide1"
       "wide2";
   }
-
+  
+  .home-head {
+    width: min(1240px, calc(100% - 28px));
+    margin: 20px auto 18px;
+  }
+  
   .hero,
   .hero .shot-media { min-height: 420px; }
 
   .shot-title { font-size: 26px; }
 
-  .area-wide1,
+  .area-wide1 { height: 100%; }
   .area-wide2 { height: 250px; }
 
   .page,

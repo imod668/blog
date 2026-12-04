@@ -9,7 +9,13 @@ const homePosts = sortPosts((await getCollection('posts')).filter((post) => post
 const slots = ['area-seo', 'area-responsive', 'hero area-hero', 'area-minimal', 'area-wide1', 'area-wide2'];
 ---
 <SiteLayout title={page.data.title} description={page.data.description} active="home">
-  <main id="content" class="stage">
-    {homePosts.map((post, index) => <PostCard post={post} className={slots[index]} hero={index === 2} />)}
+  <main id="content" class="home-main">
+	<div class="home-head">
+      <p class="eyebrow">Recent Post</p>
+    </div>
+	
+	<div class="stage">
+      {homePosts.map((post, index) => <PostCard post={post} className={slots[index]} hero={index === 2} />)}
+	</div>
   </main>
 </SiteLayout>
